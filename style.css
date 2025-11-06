@@ -1,0 +1,96 @@
+/* "body" seleciona a tag <body> inteira */
+body {
+    font-family: Arial, sans-serif;  /* Define a fonte do texto */
+    background-color: #f4f4f4;       /* Cor de fundo cinza claro */
+    margin: 0;                       /* Remove margens padrão do navegador */
+    padding: 0;                      /* Remove preenchimentos padrão */
+    
+    /* Mágica do Alinhamento (Flexbox): */
+    display: flex;                   /* Ativa o modo "flex" para o body */
+    justify-content: center;         /* Alinha o filho (.container) no centro horizontal */
+    align-items: center;             /* Alinha o filho (.container) no centro vertical */
+    height: 100vh;                   /* Define a altura do body como 100% da altura da tela (viewport height) */
+                                     /* Isso garante que o "center" vertical funcione na tela inteira. */
+}
+
+/* Seleciona elementos com a "class" .container (o ponto . significa classe) */
+.container {
+    background: #fff;                /* Fundo branco para a nossa "caixa" */
+    padding: 20px;                   /* Espaçamento interno de 20 pixels */
+    border-radius: 8px;              /* Arredonda as bordas da caixa */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); /* Sombra suave */
+    width: 500px;                    /* Largura fixa */
+}
+
+/* Seleciona o <h1> QUE ESTÁ DENTRO do <header> */
+header h1 {
+    text-align: center;              /* Centraliza o texto do H1 */
+    color: #333;                     /* Cor do texto (cinza escuro) */
+}
+
+.input-section {
+    display: flex;                   /* Ativa o flexbox para esta caixa.
+                                        Por padrão, isso coloca os filhos 
+                                        (o input e o botão) um ao lado do outro. */
+    margin-bottom: 20px;             /* Espaço abaixo da seção de input */
+}
+
+/* Seleciona o elemento com "id" #input-nova-tarefa (a cerquilha # significa id) */
+#input-nova-tarefa {
+    flex-grow: 1;                    /* Dentro de um "display: flex", isso faz o 
+                                        elemento crescer para ocupar todo o
+                                        espaço disponível na horizontal. */
+    padding: 10px;                   /* Espaçamento interno do campo */
+    border: 1px solid #ddd;          /* Borda cinza clara */
+    border-radius: 4px;              /* Bordas arredondadas */
+}
+
+#btn-adicionar {
+    padding: 10px 15px;              /* Espaçamento interno (10px cima/baixo, 15px lados) */
+    background-color: #007bff;       /* Cor de fundo azul */
+    color: white;                    /* Cor do texto branca */
+    border: none;                    /* Remove a borda padrão do botão */
+    border-radius: 4px;
+    margin-left: 10px;               /* Margem à esquerda (para separar do input) */
+    cursor: pointer;                 /* Faz o mouse virar uma "mãozinha" ao passar por cima */
+}
+
+/* ":hover" é uma "pseudo-classe". Este estilo SÓ é aplicado
+   quando o mouse está EM CIMA do botão. */
+#btn-adicionar:hover {
+    background-color: #0056b3;       /* Um azul mais escuro */
+}
+
+#lista-tarefas {
+    list-style-type: none;           /* Remove as "bolinhas" da lista <ul> */
+    padding: 0;                      /* Remove preenchimento padrão da lista */
+    margin: 0;                       /* Remove margem padrão da lista */
+}
+
+/* Este é o estilo de CADA <li> que vamos criar com o JS.
+   (Lembra que demos a classe "tarefa-item" no JS?) */
+.tarefa-item {
+    display: flex;
+    justify-content: space-between; /* Coloca o máximo de espaço ENTRE os filhos.
+                                       (Isso joga o <span> para a esquerda e o 
+                                       <button> para a direita). */
+    align-items: center;            /* Alinha eles verticalmente */
+    padding: 10px;
+    border-bottom: 1px solid #eee;  /* Linha separadora */
+}
+
+/* Estilo que será aplicado a um .tarefa-item QUANDO ele
+   TAMBÉM tiver a classe .concluida */
+.tarefa-item.concluida {
+    text-decoration: line-through;   /* Risca o texto */
+    color: #888;                     /* Texto fica cinza */
+}
+
+.btn-deletar {
+    background-color: #dc3545;       /* Cor de fundo vermelha */
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+}
